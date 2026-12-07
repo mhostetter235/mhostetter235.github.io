@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -17,10 +16,8 @@
       --surface2: #1e2333;
       --border: #2a2f45;
       --accent: #4f8ef7;
-      --accent2: #a78bfa;
       --text: #e2e8f0;
       --muted: #94a3b8;
-      --green: #34d399;
       --radius: 12px;
       --nav-h: 64px;
     }
@@ -35,7 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* ── Nav ── */
+    /* Nav */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -43,19 +40,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 2rem;
-      background: rgba(13, 15, 20, 0.85);
+      padding: 0 2.5rem;
+      background: rgba(13, 15, 20, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       z-index: 100;
     }
 
     .nav-logo {
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text);
       text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
     .nav-links {
@@ -67,79 +64,79 @@
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 500;
-      transition: color 0.2s;
+      transition: color 0.15s;
     }
 
     .nav-links a:hover { color: var(--text); }
 
-    /* ── Sections shared ── */
+    /* Shared section styles */
     section {
-      padding: 7rem 2rem 5rem;
-      max-width: 1000px;
+      padding: 7rem 2.5rem 5rem;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    .section-label {
+    .section-tag {
       font-family: 'Fira Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--accent);
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
     h2 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 2.5rem;
     }
 
-    /* ── Hero ── */
+    /* Hero */
     #hero {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding-top: var(--nav-h);
-      position: relative;
     }
 
-    .hero-eyebrow {
+    .hero-label {
       font-family: 'Fira Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--accent);
       letter-spacing: 0.1em;
       margin-bottom: 1rem;
     }
 
     .hero-name {
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.05;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
     .hero-title {
-      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
       color: var(--muted);
       font-weight: 400;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .hero-desc {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--muted);
-      max-width: 480px;
-      margin-bottom: 2.5rem;
+      max-width: 500px;
+      margin-bottom: 2.25rem;
+      line-height: 1.7;
     }
 
     .hero-cta {
       display: flex;
-      gap: 1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
@@ -147,12 +144,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.65rem 1.4rem;
+      padding: 0.6rem 1.3rem;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 500;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: all 0.15s;
       cursor: pointer;
       border: none;
       font-family: inherit;
@@ -163,7 +160,7 @@
       color: #fff;
     }
 
-    .btn-primary:hover { background: #3a7be8; transform: translateY(-1px); }
+    .btn-primary:hover { background: #3a7be8; }
 
     .btn-outline {
       background: transparent;
@@ -171,159 +168,116 @@
       border: 1px solid var(--border);
     }
 
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline:hover { border-color: var(--muted); }
 
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 0; right: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
+    /* About */
+    #about {
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .about-bio {
+      font-size: 1rem;
       color: var(--muted);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      animation: bounce 2.2s ease-in-out infinite;
+      line-height: 1.8;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
     }
 
-    .scroll-hint svg { opacity: 0.5; }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    /* ── Noise grain overlay ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      z-index: 999;
-    }
-
-    /* ── About ── */
-    .about-grid {
+    .about-facts {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
-
-    .about-card {
-      background: var(--surface);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      overflow: hidden;
     }
 
-    .about-card-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.6rem;
+    @media (max-width: 600px) { .about-facts { grid-template-columns: 1fr; } }
+
+    .fact {
+      background: var(--surface);
+      padding: 1.4rem 1.5rem;
     }
 
-    .about-card h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
+    .fact-label {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       margin-bottom: 0.4rem;
     }
 
-    .about-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.65;
+    .fact-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
     }
 
-    .about-card.wide {
-      grid-column: 1 / -1;
-    }
-
-    .skill-chips {
+    .skills-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
+      gap: 0.4rem;
+      margin-top: 2rem;
     }
 
-    .chip {
-      background: var(--surface2);
+    .skill {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.25rem 0.65rem;
+      padding: 0.3rem 0.7rem;
       font-size: 0.78rem;
-      color: var(--text);
       font-family: 'Fira Mono', monospace;
+      color: var(--muted);
     }
 
-    /* ── Resume ── */
+    /* Resume */
     #resume {
       scroll-margin-top: var(--nav-h);
     }
 
-    .resume-wrapper {
+    .resume-layout {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr 180px;
       gap: 2rem;
       align-items: start;
     }
 
-    @media (max-width: 640px) { .resume-wrapper { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .resume-layout { grid-template-columns: 1fr; } }
 
-    .resume-preview {
-      background: var(--surface);
+    .resume-frame {
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      background: var(--surface);
       aspect-ratio: 8.5 / 11;
-      max-width: 520px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
     }
 
-    .resume-preview embed,
-    .resume-preview img {
+    .resume-frame embed {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
 
-    .resume-placeholder {
+    .resume-buttons {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 2rem;
+      gap: 0.6rem;
     }
 
-    .resume-placeholder svg { opacity: 0.3; }
-
-    .resume-placeholder p { font-size: 0.85rem; }
-
-    .resume-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      min-width: 160px;
+    /* Projects */
+    #projects {
+      scroll-margin-top: var(--nav-h);
     }
 
-    /* ── Projects ── */
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    @media (max-width: 640px) { .projects-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }
 
     .project-card {
       background: var(--surface);
@@ -331,24 +285,23 @@
       border-radius: var(--radius);
       overflow: hidden;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.15s, transform 0.15s;
       display: flex;
       flex-direction: column;
     }
 
     .project-card:hover {
       border-color: var(--accent);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
-    .project-thumb {
-      height: 160px;
-      background: linear-gradient(135deg, var(--surface2) 0%, #1a2040 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      border-bottom: 1px solid var(--border);
+    .project-banner {
+      height: 8px;
+      background: var(--accent);
+    }
+
+    .project-banner.alt {
+      background: #a78bfa;
     }
 
     .project-body {
@@ -361,61 +314,60 @@
     .project-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
     }
 
     .tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-family: 'Fira Mono', monospace;
       color: var(--accent);
       background: rgba(79, 142, 247, 0.1);
-      border: 1px solid rgba(79, 142, 247, 0.25);
+      border: 1px solid rgba(79, 142, 247, 0.2);
       border-radius: 4px;
       padding: 0.15rem 0.5rem;
     }
 
+    .tag.alt {
+      color: #a78bfa;
+      background: rgba(167, 139, 250, 0.1);
+      border-color: rgba(167, 139, 250, 0.2);
+    }
+
     .project-body h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
     }
 
     .project-body p {
       font-size: 0.85rem;
       color: var(--muted);
       flex: 1;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.65;
     }
 
-    .project-link-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .project-link {
+    .project-cta {
       font-size: 0.8rem;
       color: var(--accent);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
+      font-weight: 500;
     }
 
-    .project-link:hover { text-decoration: underline; }
+    .project-cta.alt { color: #a78bfa; }
 
-    /* ── Modal ── */
+    /* Modal */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0, 0, 0, 0.7);
       z-index: 200;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
 
     .modal-overlay.open { display: flex; }
@@ -424,51 +376,61 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
-      position: relative;
+    }
+
+    .modal-top {
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      justify-content: flex-end;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
     }
 
     .modal-close {
-      position: sticky;
-      top: 1rem;
-      float: right;
-      margin: 1rem 1rem 0 0;
       background: var(--surface2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       color: var(--muted);
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.1rem;
-      transition: color 0.2s;
-      z-index: 10;
+      font-size: 1rem;
+      line-height: 1;
+      transition: color 0.15s;
     }
 
     .modal-close:hover { color: var(--text); }
 
     .modal-body {
-      padding: 2rem;
-      clear: both;
+      padding: 1.25rem 2rem 2rem;
     }
 
     .modal-body h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      font-family: 'Fira Mono', monospace;
     }
 
     .modal-section {
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     .modal-section h4 {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-family: 'Fira Mono', monospace;
       color: var(--accent);
       letter-spacing: 0.12em;
@@ -476,8 +438,10 @@
       margin-bottom: 0.5rem;
     }
 
+    .modal-section h4.alt { color: #a78bfa; }
+
     .modal-section p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.7;
     }
@@ -486,23 +450,28 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
-    .modal-section ul li {
+    .modal-section li {
       font-size: 0.88rem;
       color: var(--muted);
       display: flex;
       align-items: flex-start;
       gap: 0.5rem;
+      line-height: 1.6;
     }
 
-    .modal-section ul li::before {
-      content: '→';
+    .modal-section li::before {
+      content: '--';
       color: var(--accent);
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.75rem;
       flex-shrink: 0;
-      margin-top: 0.1rem;
+      margin-top: 0.2rem;
     }
+
+    .modal-section li.alt::before { color: #a78bfa; }
 
     .modal-divider {
       border: none;
@@ -512,22 +481,23 @@
 
     .modal-links {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    /* ── Contact ── */
-    .contact-inner {
-      max-width: 560px;
+    /* Contact */
+    #contact {
+      scroll-margin-top: var(--nav-h);
     }
 
-    .contact-links {
+    .contact-list {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.75rem;
+      max-width: 520px;
     }
 
-    .contact-row {
+    .contact-item {
       display: flex;
       align-items: center;
       gap: 1rem;
@@ -537,52 +507,37 @@
       padding: 1rem 1.25rem;
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.2s;
+      transition: border-color 0.15s;
     }
 
-    .contact-row:hover { border-color: var(--accent); }
+    .contact-item:hover { border-color: var(--accent); }
 
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--surface2);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .contact-row-text small {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 0.1rem;
+    .contact-label {
       font-family: 'Fira Mono', monospace;
-      letter-spacing: 0.08em;
+      font-size: 0.65rem;
+      color: var(--muted);
       text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.15rem;
     }
 
-    .contact-row-text span {
-      font-size: 0.95rem;
+    .contact-value {
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
-    /* ── Footer ── */
     footer {
       text-align: center;
       padding: 2rem;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       border-top: 1px solid var(--border);
-      margin-top: 4rem;
+      margin-top: 3rem;
     }
   </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
 <nav>
   <a class="nav-logo" href="#hero">Max Hostetter</a>
   <ul class="nav-links">
@@ -593,272 +548,244 @@
   </ul>
 </nav>
 
-<!-- 1. HERO -->
+<!-- HERO -->
 <section id="hero">
-  <p class="hero-eyebrow">👋 &nbsp; Hello, I'm</p>
+  <p class="hero-label">Hi, I'm</p>
   <h1 class="hero-name">Max Hostetter</h1>
-  <p class="hero-title">Data Science Student &nbsp;·&nbsp; University of Colorado Boulder</p>
+  <p class="hero-title">Information Science Student &nbsp;&middot;&nbsp; University of Colorado Boulder</p>
   <p class="hero-desc">
-    I turn raw data into stories. Scroll down to see my work, grab my resume,
-    or reach out — I'd love to connect.
+    I'm interested in data analysis and sports statistics, and I'm always looking for opportunities to put those skills to work. Take a look around.
   </p>
   <div class="hero-cta">
-    <a class="btn btn-primary" href="#projects">View My Projects</a>
+    <a class="btn btn-primary" href="#projects">See My Work</a>
     <a class="btn btn-outline" href="#contact">Get in Touch</a>
   </div>
-  <div class="scroll-hint">
-    <span>scroll</span>
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-      <path d="M8 3v10M4 9l4 4 4-4"/>
-    </svg>
-  </div>
 </section>
 
-<!-- 2. ABOUT -->
+<!-- ABOUT -->
 <section id="about">
-  <p class="section-label">02 / About</p>
+  <p class="section-tag">About</p>
   <h2>Who I Am</h2>
-  <div class="about-grid">
-    <div class="about-card wide">
-      <div class="about-card-icon">🗺️</div>
-      <h3>My Story</h3>
-      <p>
-        <!-- ✏️ REPLACE: write 2–3 sentences about yourself -->
-        Growing up in [your hometown], I always wanted to understand why things happen, not just what happens.
-        That curiosity led me to data science at CU Boulder, where I've been learning to ask better questions
-        of messy, real-world datasets. When I'm not in R or Python, you'll find me [hobby / interest].
-      </p>
+
+  <p class="about-bio">
+    My name is Max Hostetter and I am a current Information Science student at CU Boulder with a minor in Sports Media. I am extremely interested in data analysis and sports statistics and am looking for any opportunities that allow me to put my skills to good use.
+  </p>
+
+  <div class="about-facts">
+    <div class="fact">
+      <div class="fact-label">Degree</div>
+      <div class="fact-value">B.S. Information Science</div>
     </div>
-    <div class="about-card">
-      <div class="about-card-icon">🎓</div>
-      <h3>Education</h3>
-      <p>
-        B.S. Information Science<br/>
-        University of Colorado Boulder<br/>
-        <!-- ✏️ REPLACE: graduation year -->
-        Expected May 20XX
-      </p>
+    <div class="fact">
+      <div class="fact-label">Minor</div>
+      <div class="fact-value">Sports Media</div>
     </div>
-    <div class="about-card">
-      <div class="about-card-icon">📍</div>
-      <h3>Location</h3>
-      <p>
-        Boulder, Colorado<br/>
-        Open to opportunities nationwide
-      </p>
+    <div class="fact">
+      <div class="fact-label">Expected</div>
+      <div class="fact-value">May 2028</div>
     </div>
-    <div class="about-card wide">
-      <div class="about-card-icon">🛠️</div>
-      <h3>Skills</h3>
-      <div class="skill-chips">
-        <span class="chip">Python</span>
-        <span class="chip">SQL</span>
-        <span class="chip">pandas</span>
-        <span class="chip">matplotlib</span>
-        <span class="chip">SQLite</span>
-        <span class="chip">Jupyter</span>
-        <span class="chip">R</span>
-        <span class="chip">Git</span>
-        <span class="chip">Data Visualization</span>
-      </div>
-    </div>
+  </div>
+
+  <div class="skills-row">
+    <span class="skill">Python</span>
+    <span class="skill">SQL</span>
+    <span class="skill">pandas</span>
+    <span class="skill">Data Analysis</span>
+    <span class="skill">AI</span>
+    <span class="skill">Automation</span>
+    <span class="skill">Workflows</span>
+    <span class="skill">Communication</span>
+    <span class="skill">Leadership</span>
   </div>
 </section>
 
-<!-- 3. RESUME -->
+<!-- RESUME -->
 <section id="resume">
-  <p class="section-label">03 / Resume</p>
+  <p class="section-tag">Resume</p>
   <h2>Resume</h2>
-  <div class="resume-wrapper">
-    <div class="resume-preview">
-      <!--
-        OPTION A — PDF embed: <embed src="resume.pdf" type="application/pdf" width="100%" height="100%" />
-        OPTION B — Image:     <img src="resume-preview.png" alt="Resume preview" />
-        Until then, placeholder shows:
-      -->
-      <div class="resume-placeholder">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="16" y1="13" x2="8" y2="13"/>
-          <line x1="16" y1="17" x2="8" y2="17"/>
-          <polyline points="10 9 9 9 8 9"/>
-        </svg>
-        <p>Add <code>resume.pdf</code> to the repo root to show a preview here.</p>
-      </div>
+
+  <div class="resume-layout">
+    <div class="resume-frame">
+      <embed src="Hostetter_Max_Resume.pdf" type="application/pdf" width="100%" height="100%" />
     </div>
-    <div class="resume-actions">
-      <a class="btn btn-primary" href="resume.pdf" download>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        Download PDF
-      </a>
-      <a class="btn btn-outline" href="resume.pdf" target="_blank">Open Full Screen</a>
+    <div class="resume-buttons">
+      <a class="btn btn-primary" href="Hostetter_Max_Resume.pdf" download>Download PDF</a>
+      <a class="btn btn-outline" href="Hostetter_Max_Resume.pdf" target="_blank">Open Full Screen</a>
     </div>
   </div>
 </section>
 
-<!-- 4. PROJECTS -->
+<!-- PROJECTS -->
 <section id="projects">
-  <p class="section-label">04 / Projects</p>
+  <p class="section-tag">Projects</p>
   <h2>Selected Work</h2>
+
   <div class="projects-grid">
-    <div class="project-card" onclick="openModal('modal-nba-sql')">
-      <div class="project-thumb">🏀</div>
-      <div class="project-body">
-        <div class="project-tags">
-          <span class="tag">SQL</span>
-          <span class="tag">Python</span>
-          <span class="tag">pandas</span>
-          <span class="tag">Jupyter</span>
-        </div>
-        <h3>NBA Scoring Analysis in SQL</h3>
-        <p>Five seasons of Basketball-Reference data across seven related tables — joins, grouping, and filtering to surface real scoring trends.</p>
-        <div class="project-link-row">
-          <span class="project-link">Click to see details →</span>
-        </div>
-      </div>
-    </div>
-    <div class="project-card" onclick="openModal('modal-nba-pivot')">
-      <div class="project-thumb">📊</div>
+
+    <div class="project-card" onclick="openModal('modal-mlb')">
+      <div class="project-banner"></div>
       <div class="project-body">
         <div class="project-tags">
           <span class="tag">Python</span>
-          <span class="tag">pivot_table</span>
-          <span class="tag">SQL</span>
-          <span class="tag">matplotlib</span>
+          <span class="tag">Regression</span>
+          <span class="tag">Sports Analytics</span>
         </div>
-        <h3>NBA Pivot Table Analysis</h3>
-        <p>One SQL join flattens seven tables into a single player-season row, then pivot tables cross position with season in 5×5 grids.</p>
-        <div class="project-link-row">
-          <span class="project-link">Click to see details →</span>
-        </div>
+        <h3>How Does Weather Affect MLB Games?</h3>
+        <p>Collected and cleaned weather data for 10,000+ outdoor MLB games to analyze how conditions affect ball flight and game outcomes.</p>
+        <span class="project-cta">View details &rarr;</span>
       </div>
     </div>
+
+    <div class="project-card" onclick="openModal('modal-ai')">
+      <div class="project-banner alt"></div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag alt">Python</span>
+          <span class="tag alt">Policy Analysis</span>
+          <span class="tag alt">NLP</span>
+        </div>
+        <h3>AI Training Policy Disclosure Analysis</h3>
+        <p>Longitudinal study of how 19 major platforms disclosed AI training practices across 43 documents from 2019 to 2026.</p>
+        <span class="project-cta alt">View details &rarr;</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- 5. CONTACT -->
+<!-- CONTACT -->
 <section id="contact">
-  <p class="section-label">05 / Contact</p>
-  <h2>Let's Connect</h2>
-  <div class="contact-inner">
-    <div class="contact-links">
-      <!-- ✏️ REPLACE with your email -->
-      <a class="contact-row" href="mailto:you@example.com">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-row-text">
-          <small>Email</small>
-          <span>you@example.com</span>
-        </div>
-      </a>
-      <!-- ✏️ REPLACE with your LinkedIn -->
-      <a class="contact-row" href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">
-        <div class="contact-icon">💼</div>
-        <div class="contact-row-text">
-          <small>LinkedIn</small>
-          <span>linkedin.com/in/your-handle</span>
-        </div>
-      </a>
-      <a class="contact-row" href="https://github.com/mhostetter235" target="_blank" rel="noopener">
-        <div class="contact-icon">🐙</div>
-        <div class="contact-row-text">
-          <small>GitHub</small>
-          <span>github.com/mhostetter235</span>
-        </div>
-      </a>
-    </div>
+  <p class="section-tag">Contact</p>
+  <h2>Get in Touch</h2>
+
+  <div class="contact-list">
+    <a class="contact-item" href="mailto:maxhostetter@gmail.com">
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">maxhostetter@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-item" href="https://www.linkedin.com/in/max-hostetter-72563138b/" target="_blank" rel="noopener">
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/max-hostetter-72563138b</div>
+      </div>
+    </a>
+    <a class="contact-item" href="https://github.com/mhostetter235" target="_blank" rel="noopener">
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">github.com/mhostetter235</div>
+      </div>
+    </a>
   </div>
 </section>
 
-<footer>Max Hostetter &nbsp;·&nbsp; 2026</footer>
+<footer>Max Hostetter &nbsp;&middot;&nbsp; 2026</footer>
 
-<!-- MODALS -->
-<div class="modal-overlay" id="modal-nba-sql">
+<!-- MODAL: MLB Weather -->
+<div class="modal-overlay" id="modal-mlb">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-nba-sql')" aria-label="Close">✕</button>
+    <div class="modal-top">
+      <button class="modal-close" onclick="closeModal('modal-mlb')" aria-label="Close">&#x2715;</button>
+    </div>
     <div class="modal-body">
-      <div class="project-tags" style="margin-bottom:1rem;">
-        <span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Python</span>
-        <span class="tag">pandas</span><span class="tag">matplotlib</span><span class="tag">Jupyter</span>
+      <div class="project-tags" style="margin-bottom: 0.75rem;">
+        <span class="tag">Python</span>
+        <span class="tag">Regression Analysis</span>
+        <span class="tag">Sports Analytics</span>
+        <span class="tag">Data Cleaning</span>
       </div>
-      <h2>NBA Scoring Analysis in SQL</h2>
+      <h2>How Does Weather Affect MLB Games?</h2>
+      <p class="modal-subtitle">Personal Project</p>
+
       <div class="modal-section">
         <h4>Goal</h4>
-        <p>Analyze five seasons of NBA scoring data from Basketball-Reference to identify trends across positions, colleges, and player-seasons — using relational SQL techniques rather than a single flat file.</p>
+        <p>Determine whether and how weather conditions influence scoring, ball flight, and game outcomes in outdoor MLB games — and identify which specific weather variables matter most.</p>
       </div>
+
       <hr class="modal-divider" />
+
       <div class="modal-section">
-        <h4>What I Contributed</h4>
+        <h4>What I Did</h4>
         <ul>
-          <li>Designed and built a SQLite schema spanning 7 related tables (963 players, 2,785 stat lines)</li>
-          <li>Wrote complex multi-table JOIN queries with GROUP BY, HAVING, and ORDER BY clauses</li>
-          <li>Created visualizations in matplotlib to surface scoring patterns by college and position</li>
-          <li>Documented findings in a Jupyter notebook with clear narrative and reproducible code</li>
+          <li>Collected and cleaned weather data for over 10,000 outdoor MLB games</li>
+          <li>Analyzed how temperature, wind, and humidity affect ball flight and scoring</li>
+          <li>Built regression models to identify which weather variable has the largest impact on game outcome</li>
         </ul>
       </div>
+
       <hr class="modal-divider" />
+
       <div class="modal-section">
         <h4>Skills Gained</h4>
         <ul>
-          <li>Relational database design and normalization</li>
-          <li>Advanced SQL: multi-table joins, aggregation, filtering with HAVING</li>
-          <li>Python–SQL integration via sqlite3 and pandas</li>
-          <li>Communicating data insights through visualizations</li>
+          <li>Large-scale data collection and cleaning in Python</li>
+          <li>Regression modeling and statistical interpretation</li>
+          <li>Applying data science to real-world sports questions</li>
         </ul>
       </div>
+
       <hr class="modal-divider" />
+
       <div class="modal-section">
-        <h4>Links & Assets</h4>
+        <h4>Links</h4>
         <div class="modal-links">
-          <a class="btn btn-primary" href="https://github.com/mhostetter235/mhostetter235.github.io/blob/main/nba_sql_analysis.ipynb" target="_blank" rel="noopener">Open Notebook</a>
+          <a class="btn btn-primary" href="https://github.com/mhostetter235/mhostetter235.github.io/blob/main/mlb_weather_analysis.ipynb" target="_blank" rel="noopener">Open Notebook</a>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-overlay" id="modal-nba-pivot">
+<!-- MODAL: AI Training Policies -->
+<div class="modal-overlay" id="modal-ai">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-nba-pivot')" aria-label="Close">✕</button>
+    <div class="modal-top">
+      <button class="modal-close" onclick="closeModal('modal-ai')" aria-label="Close">&#x2715;</button>
+    </div>
     <div class="modal-body">
-      <div class="project-tags" style="margin-bottom:1rem;">
-        <span class="tag">Python</span><span class="tag">pandas pivot_table</span>
-        <span class="tag">SQL</span><span class="tag">matplotlib</span><span class="tag">Jupyter</span>
+      <div class="project-tags" style="margin-bottom: 0.75rem;">
+        <span class="tag alt">Python</span>
+        <span class="tag alt">Policy Analysis</span>
+        <span class="tag alt">NLP</span>
+        <span class="tag alt">Longitudinal Study</span>
       </div>
-      <h2>NBA Pivot Table Analysis</h2>
+      <h2>AI Training Policy Disclosure Analysis</h2>
+      <p class="modal-subtitle">INFO 4617 &nbsp;&middot;&nbsp; Final Project</p>
+
       <div class="modal-section">
-        <h4>Goal</h4>
-        <p>Transform a normalized, 7-table SQL database into a single flat player-season DataFrame, then use pandas pivot_table to explore how scoring patterns differ by position and season across 2,785 player-seasons.</p>
+        <h4 class="alt">Goal</h4>
+        <p>Track how major technology platforms disclosed — or failed to disclose — AI training practices in their terms of service and privacy policies between 2019 and 2026, and compare those disclosures against government AI regulation.</p>
       </div>
+
       <hr class="modal-divider" />
+
       <div class="modal-section">
-        <h4>What I Contributed</h4>
+        <h4 class="alt">What I Did</h4>
         <ul>
-          <li>Wrote a SQL join that flattened 7 tables into one clean player-season row</li>
-          <li>Built three pivot tables cross-tabulating position × season metrics</li>
-          <li>Interpreted and visualized 5×5 grids to find position-based scoring shifts over time</li>
-          <li>Presented findings with inline narrative and matplotlib charts in Jupyter</li>
+          <li class="alt">Collected and audited 43 disclosure documents from 19 companies</li>
+          <li class="alt">Analyzed when and how each platform disclosed training on user data</li>
+          <li class="alt">Compared disclosure patterns against existing and emerging government AI regulations</li>
         </ul>
       </div>
+
       <hr class="modal-divider" />
+
       <div class="modal-section">
-        <h4>Skills Gained</h4>
+        <h4 class="alt">Skills Gained</h4>
         <ul>
-          <li>pandas pivot_table: values, index, columns, aggfunc parameters</li>
-          <li>Cross-tabulation and multi-dimensional aggregation</li>
-          <li>Bridging SQL and Python: loading query results into DataFrames</li>
-          <li>Pattern recognition across multi-year sports datasets</li>
+          <li class="alt">Document collection and longitudinal data analysis</li>
+          <li class="alt">Policy and regulatory research</li>
+          <li class="alt">Synthesizing qualitative and quantitative findings into a clear narrative</li>
         </ul>
       </div>
+
       <hr class="modal-divider" />
+
       <div class="modal-section">
-        <h4>Links & Assets</h4>
+        <h4 class="alt">Links</h4>
         <div class="modal-links">
-          <a class="btn btn-primary" href="https://github.com/mhostetter235/mhostetter235.github.io/blob/main/nba_pivot_analysis.ipynb" target="_blank" rel="noopener">Open Notebook</a>
+          <a class="btn btn-primary" href="https://github.com/mhostetter235/mhostetter235.github.io/blob/main/ai_training_policies.ipynb" target="_blank" rel="noopener">Open Notebook</a>
         </div>
       </div>
     </div>
@@ -870,15 +797,18 @@
     document.getElementById(id).classList.add('open');
     document.body.style.overflow = 'hidden';
   }
+
   function closeModal(id) {
     document.getElementById(id).classList.remove('open');
     document.body.style.overflow = '';
   }
+
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', e => {
       if (e.target === overlay) closeModal(overlay.id);
     });
   });
+
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
