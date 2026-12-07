@@ -73,7 +73,7 @@
 
     /* Shared section styles */
     section {
-      padding: 7rem 2.5rem 5rem;
+      padding: 2.25rem 2.5rem;
       max-width: 960px;
       margin: 0 auto;
     }
@@ -91,24 +91,14 @@
       font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.25rem;
     }
 
     /* Hero */
     #hero {
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding-top: var(--nav-h);
-    }
-
-    .hero-label {
-      font-family: 'Fira Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
+      padding-top: calc(var(--nav-h) + 2.5rem);
     }
 
     .hero-name {
@@ -123,14 +113,14 @@
       font-size: clamp(1rem, 2.2vw, 1.4rem);
       color: var(--muted);
       font-weight: 400;
-      margin-bottom: 1.75rem;
+      margin-bottom: 0.75rem;
     }
 
     .hero-desc {
       font-size: 0.95rem;
       color: var(--muted);
       max-width: 500px;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.25rem;
       line-height: 1.7;
     }
 
@@ -178,9 +168,9 @@
     .about-bio {
       font-size: 1rem;
       color: var(--muted);
-      line-height: 1.8;
+      line-height: 1.7;
       max-width: 680px;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .about-facts {
@@ -197,7 +187,7 @@
 
     .fact {
       background: var(--surface);
-      padding: 1.4rem 1.5rem;
+      padding: 0.9rem 1.25rem;
     }
 
     .fact-label {
@@ -219,7 +209,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-top: 2rem;
+      margin-top: 1rem;
     }
 
     .skill {
@@ -239,7 +229,7 @@
 
     .resume-layout {
       display: grid;
-      grid-template-columns: 1fr 180px;
+      grid-template-columns: minmax(0, 440px) 180px;
       gap: 2rem;
       align-items: start;
     }
@@ -295,13 +285,23 @@
       transform: translateY(-2px);
     }
 
-    .project-banner {
-      height: 8px;
-      background: var(--accent);
+    .project-preview,
+    .modal-preview {
+      display: block;
+      width: 100%;
+      background: #fff;
     }
 
-    .project-banner.alt {
-      background: #a78bfa;
+    .project-preview {
+      height: 190px;
+      object-fit: contain;
+      padding: 0.5rem;
+    }
+
+    .modal-preview {
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
     }
 
     .project-body {
@@ -528,11 +528,11 @@
 
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 1.25rem;
       color: var(--muted);
       font-size: 0.78rem;
       border-top: 1px solid var(--border);
-      margin-top: 3rem;
+      margin-top: 1rem;
     }
   </style>
 </head>
@@ -550,7 +550,6 @@
 
 <!-- HERO -->
 <section id="hero">
-  <p class="hero-label">Hi, I'm</p>
   <h1 class="hero-name">Max Hostetter</h1>
   <p class="hero-title">Information Science Student &nbsp;&middot;&nbsp; University of Colorado Boulder</p>
   <p class="hero-desc">
@@ -623,7 +622,7 @@
   <div class="projects-grid">
 
     <div class="project-card" onclick="openModal('modal-mlb')">
-      <div class="project-banner"></div>
+      <img class="project-preview" src="mlb_preview.png" alt="Scatter plot of stadium altitude against average runs per home game for all 30 MLB ballparks, 2021 to 2025" />
       <div class="project-body">
         <div class="project-tags">
           <span class="tag">Python</span>
@@ -637,7 +636,7 @@
     </div>
 
     <div class="project-card" onclick="openModal('modal-ai')">
-      <div class="project-banner alt"></div>
+      <img class="project-preview" src="ai_preview.png" alt="Bar chart of Federal Register documents mentioning AI by year, 2016 to 2026" />
       <div class="project-body">
         <div class="project-tags">
           <span class="tag alt">Python</span>
@@ -697,6 +696,7 @@
       </div>
       <h2>How Does Weather Affect MLB Games?</h2>
       <p class="modal-subtitle">Personal Project</p>
+      <img class="modal-preview" src="mlb_preview.png" alt="Scatter plot of stadium altitude against average runs per home game for all 30 MLB ballparks, 2021 to 2025" />
 
       <div class="modal-section">
         <h4>Goal</h4>
@@ -752,6 +752,7 @@
       </div>
       <h2>AI Training Policy Disclosure Analysis</h2>
       <p class="modal-subtitle">INFO 4617 &nbsp;&middot;&nbsp; Final Project</p>
+      <img class="modal-preview" src="ai_preview.png" alt="Bar chart of Federal Register documents mentioning AI by year, 2016 to 2026" />
 
       <div class="modal-section">
         <h4 class="alt">Goal</h4>
